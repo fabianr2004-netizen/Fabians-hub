@@ -1,0 +1,6 @@
+{
+  "name": "fabians-hub",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}

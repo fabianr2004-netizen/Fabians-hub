@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fabian's Hub</title>
+<meta name="theme-color" content="#0b0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0b0b;--paper:#fafaf8;--card:#fff;--line:#e6e4df;--mute:#76736c;--new:#0b0b0b;--quoted:#8a6d1f;--booked:#1f6b3a;--closed:#9a978f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:15px;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:'EB Garamond',serif}
+header{position:sticky;top:0;z-index:5;background:rgba(250,250,248,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.brand{font-family:'EB Garamond',serif;font-size:22px;text-decoration:none;font-style:italic}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;font-size:13px;padding:7px 12px;border-radius:999px;color:var(--mute)}
+nav a.on,nav a:hover{background:var(--ink);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 80px}
+h1{font-family:'EB Garamond',serif;font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;letter-spacing:-.01em}
+h2{font-family:'EB Garamond',serif;font-weight:400;font-size:28px;margin-bottom:14px}
+.sub{color:var(--mute);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+a.card{text-decoration:none;display:block;transition:transform .15s,box-shadow .15s}
+a.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(0,0,0,.35)}
+.site-card .n{font-family:'EB Garamond',serif;font-size:56px;line-height:1}
+.site-card .l{font-size:13px;color:var(--mute)}
+.site-card h3{font-weight:500;font-size:16px;margin-bottom:14px}
+.site-card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.site-card.dark .l{color:#aaa}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}
+.item:hover{border-color:var(--ink)}
+.item b{font-weight:600}
+.item .meta{font-size:13px;color:var(--mute)}
+.item .right{text-align:right;font-size:13px;color:var(--mute)}
+.pill{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid currentColor}
+.s-new{color:var(--new)}.s-quoted{color:var(--quoted)}.s-booked{color:var(--booked)}.s-closed{color:var(--closed)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink);display:inline-block;margin-right:6px}
+.detail{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:22px}
+@media(max-width:800px){.detail{grid-template-columns:1fr}}
+dl{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;font-size:14px}
+dt{color:var(--mute)}
+dd{word-break:break-word}
+.big-quote{font-family:'EB Garamond',serif;font-size:60px;line-height:1}
+label.f{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+input.in,select.in,textarea.in{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:none}
+input.in:focus,textarea.in:focus,select.in:focus{border-color:var(--ink)}
+fieldset{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;background:#fff}
+legend{padding:0 8px;font-family:'EB Garamond',serif;font-size:20px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.money{position:relative}.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
+.money input{padding-left:24px}
+.login{max-width:380px;margin:12vh auto 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;transition:transform .3s;z-index:20;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+pre.code{background:var(--ink);color:#eee;border-radius:12px;padding:14px;font-size:12px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.err{color:#b3261e;font-size:13px;margin-top:10px}
+.back{font-size:13px;color:var(--mute);text-decoration:none}
+</style>
+</head>
+<body>
+<header id="hdr" hidden><div class="bar">
+  <a class="brand" href="#/">Fabian's Hub</a>
+  <nav id="nav"></nav>
+</div></header>
+<main id="app"><p class="empty">Loading…</p></main>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const $ = (s) => document.querySelector(s);
+const app = $('#app');
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => '$' + Math.round(+n || 0).toLocaleString();
+const ago = (d) => { const s = (Date.now() - new Date(d)) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; return new Date(d).toLocaleDateString(); };
+const STATUSES = ['new', 'quoted', 'booked', 'closed'];
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3500); }
+
+let sb, me = null, isAdmin = false, sites = [], newCounts = {};
+
+async function boot() {
+  let cfg;
+  try { cfg = await fetch('/api/config').then((r) => r.json()); } catch { cfg = {}; }
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    app.innerHTML = `<div class="login card"><h2>Almost there</h2><p class="sub">The hub is online but not connected to Supabase yet. Add SUPABASE_URL and SUPABASE_ANON_KEY in Vercel, then redeploy.</p></div>`;
+    return;
+  }
+  sb = createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  const { data } = await sb.auth.getSession();
+  sb.auth.onAuthStateChange((_e, session) => { const was = !!me; me = session?.user || null; if (!!me !== was) start(); });
+  me = data.session?.user || null;
+  start();
+}
+
+async function start() {
+  if (!me) { $('#hdr').hidden = true; return renderLogin(); }
+  $('#hdr').hidden = false;
+  const { data: admin } = await sb.rpc('claim_admin');
+  isAdmin = !!admin;
+  await loadSites();
+  listenLive();
+  window.onhashchange = route;
+  route();
+}
+
+async function loadSites() {
+  const { data } = await sb.from('sites').select('id,slug,name,pricing,alert_email,alert_phone').order('created_at');
+  sites = data || [];
+  const { data: rows } = await sb.from('inquiries').select('site_id').eq('status', 'new');
+  newCounts = {};
+  (rows || []).forEach((r) => (newCounts[r.site_id] = (newCounts[r.site_id] || 0) + 1));
+}
+const siteBy = (k, v) => sites.find((s) => s[k] === v);
+
+let channel;
+function listenLive() {
+  if (channel) return;
+  channel = sb.channel('inq').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'inquiries' }, async (p) => {
+    const s = siteBy('id', p.new.site_id);
+    const msg = `New inquiry: ${p.new.name || 'someone'}${s ? ' · ' + s.name : ''}`;
+    toast(msg);
+    if ('Notification' in window && Notification.permission === 'granted') new Notification("Fabian's Hub", { body: msg });
+    await loadSites(); route();
+  }).subscribe();
+}
+
+function setNav(active) {
+  const links = [['#/', 'Home', 'home'], ['#/inbox/all', 'Inbox', 'inbox'], ['#/pricing', 'Pricing', 'pricing']];
+  if (isAdmin) links.push(['#/sites', 'Sites', 'sites']);
+  $('#nav').innerHTML = links.map(([h, l, k]) => `<a href="${h}" class="${k === active ? 'on' : ''}">${l}</a>`).join('') + `<a href="#" id="out">Log out</a>`;
+  $('#out').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.hash = ''; };
+}
+
+function route() {
+  const [, view, arg] = (location.hash || '#/').split('/');
+  window.scrollTo(0, 0);
+  if (view === 'inbox') return renderInbox(arg || 'all');
+  if (view === 'inquiry') return renderInquiry(arg);
+  if (view === 'pricing') return renderPricing(arg);
+  if (view === 'sites' && isAdmin) return renderSites();
+  return renderHome();
+}
+
+/* ---------- LOGIN ---------- */
+function renderLogin(mode = 'in') {
+  app.innerHTML = `<div class="login">
+    <h1>Fabian's Hub</h1>
+    <p class="sub">${mode === 'in' ? 'Log in to check your sites.' : 'Create your login. The first account becomes the owner.'}</p>
+    <form id="lf" class="card" style="margin-top:22px">
+      <label class="f">Email</label><input class="in" name="email" type="email" required autocomplete="email">
+      <label class="f">Password</label><input class="in" name="password" type="password" required minlength="8" autocomplete="${mode === 'in' ? 'current-password' : 'new-password'}">
+      <div class="row" style="margin-top:18px"><button class="btn" type="submit">${mode === 'in' ? 'Log in' : 'Create account'}</button>
+      <a href="#" id="sw" class="back">${mode === 'in' ? 'First time? Create account' : 'Have an account? Log in'}</a></div>
+      <p class="err" id="lerr"></p>
+    </form></div>`;
+  $('#sw').onclick = (e) => { e.preventDefault(); renderLogin(mode === 'in' ? 'up' : 'in'); };
+  $('#lf').onsubmit = async (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(e.target));
+    const btn = e.target.querySelector('button'); btn.disabled = true; $('#lerr').textContent = '';
+    const { data, error } = mode === 'in' ? await sb.auth.signInWithPassword(f) : await sb.auth.signUp(f);
+    btn.disabled = false;
+    if (error) return ($('#lerr').textContent = error.message);
+    if (mode === 'up' && !data.session) $('#lerr').textContent = 'Check your email to confirm, then log in.';
+  };
+}
+
+/* ---------- HOME ---------- */
+function renderHome() {
+  setNav('home');
+  const h = new Date().getHours();
+  const hi = h < 12 ? 'Good morning' : h < 18 ? 'Hey' : 'Evening';
+  const total = Object.values(newCounts).reduce((a, b) => a + b, 0);
+  const first = isAdmin ? 'Fabian' : (me.email || '').split('@')[0];
+  app.innerHTML = `
+    <h1>${hi} ${esc(first)},<br><em>which site are we checking today?</em></h1>
+    <p class="sub">${total ? `${total} new ${total === 1 ? 'inquiry' : 'inquiries'} waiting.` : "You're all caught up."}</p>
+    <div class="grid">
+      <a class="card site-card dark" href="#/inbox/all"><h3>All sites</h3><div class="n">${total}</div><div class="l">new</div></a>
+      ${sites.map((s) => `<a class="card site-card" href="#/inbox/${esc(s.slug)}"><h3>${esc(s.name)}</h3><div class="n">${newCounts[s.id] || 0}</div><div class="l">new</div></a>`).join('')}
+    </div>
+    ${'Notification' in window && Notification.permission === 'default' ? `<p style="margin-top:26px"><button class="btn ghost" id="notif">Turn on pop-up alerts on this device</button></p>` : ''}`;
+  const n = $('#notif'); if (n) n.onclick = async () => { await Notification.requestPermission(); renderHome(); };
+}
+
+/* ---------- INBOX ---------- */
+let inboxFilter = 'new';
+async function renderInbox(slug) {
+  setNav('inbox');
+  const site = slug === 'all' ? null : siteBy('slug', slug);
+  app.innerHTML = `<a class="back" href="#/">← Home</a><h1 style="margin-top:8px">${esc(site ? site.name : 'All sites')}</h1>
+    <div class="chips">${['all', ...STATUSES].map((s) => `<button class="chip ${s === inboxFilter ? 'on' : ''}" data-f="${s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}
+    <select class="chip" id="sitePick">${['<option value="all">All sites</option>', ...sites.map((s) => `<option value="${esc(s.slug)}" ${s.slug === slug ? 'selected' : ''}>${esc(s.name)}</option>`)].join('')}</select></div>
+    <div class="list" id="list"><p class="empty">Loading…</p></div>`;
+  app.querySelectorAll('[data-f]').forEach((b) => (b.onclick = () => { inboxFilter = b.dataset.f; renderInbox(slug); }));
+  $('#sitePick').onchange = (e) => (location.hash = '#/inbox/' + e.target.value);
+  let q = sb.from('inquiries').select('id,site_id,type,status,name,phone,vehicle,service,quote,created_at').order('created_at', { ascending: false }).limit(200);
+  if (site) q = q.eq('site_id', site.id);
+  if (inboxFilter !== 'all') q = q.eq('status', inboxFilter);
+  const { data, error } = await q;
+  if (error) return ($('#list').innerHTML = `<p class="err">${esc(error.message)}</p>`);
+  $('#list').innerHTML = data.length ? data.map((r) => `
+    <a class="item" href="#/inquiry/${r.id}">
+      <div>${r.status === 'new' ? '<span class="dot"></span>' : ''}<b>${esc(r.name || 'No name')}</b> <span class="meta">· ${esc(r.service || (r.type === 'instant' ? 'Instant quote' : 'Request'))}</span>
+        <div class="meta">${esc(r.vehicle || '')}${!site ? ` · ${esc(siteBy('id', r.site_id)?.name || '')}` : ''}</div></div>
+      <div class="right"><span class="pill s-${r.status}">${r.status}</span><div style="margin-top:6px">${r.quote != null ? money(r.quote) + ' · ' : ''}${ago(r.created_at)}</div></div>
+    </a>`).join('') : `<p class="empty">Nothing here.</p>`;
+}
+
+/* ---------- INQUIRY DETAIL ---------- */
+async function renderInquiry(id) {
+  setNav('inbox');
+  const { data: r, error } = await sb.from('inquiries').select('*').eq('id', id).maybeSingle();
+  if (error || !r) { app.innerHTML = `<p class="empty">Couldn't find that inquiry.</p>`; return; }
+  const site = siteBy('id', r.site_id);
+  const d = r.details || {};
+  const firstName = (r.name || '').split(' ')[0];
+  const smsText = `Hi ${firstName}, this is Fabian with ${site?.name || 'us'}. Got your ${r.service ? r.service.toLowerCase() + ' ' : ''}request${r.vehicle ? ' for the ' + r.vehicle : ''}. ${r.quote != null ? `Your quote is ${money(r.quote)}. ` : ''}When works best for you?`;
+  const extras = Object.entries(d).filter(([k]) => !['options', 'message'].includes(k));
+  app.innerHTML = `<a class="back" href="#/inbox/${esc(site?.slug || 'all')}">← ${esc(site?.name || 'Inbox')}</a>
+    <h1 style="margin-top:8px">${esc(r.name || 'No name')}</h1>
+    <p class="sub">${esc(site?.name || '')} · ${r.type === 'instant' ? 'Instant quote' : 'Request'} · ${new Date(r.created_at).toLocaleString()}</p>
+    <div class="row" style="margin-top:18px">
+      ${r.phone ? `<a class="btn" href="sms:${esc(r.phone)}?&body=${encodeURIComponent(smsText)}">Text</a><a class="btn ghost" href="tel:${esc(r.phone)}">Call</a>` : ''}
+      ${r.email ? `<a class="btn ghost" href="mailto:${esc(r.email)}?subject=${encodeURIComponent('Your quote from ' + (site?.name || ''))}&body=${encodeURIComponent(smsText)}">Email</a>` : ''}
+    </div>
+    <div class="detail">
+      <div class="card">
+        ${r.quote != null ? `<div class="l sub" style="margin:0 0 4px">Quote they saw</div><div class="big-quote">${money(r.quote)}</div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">` : ''}
+        <dl>
+          <dt>Service</dt><dd>${esc(r.service || '—')}</dd>
+          <dt>Vehicle</dt><dd>${esc(r.vehicle || '—')}</dd>
+          <dt>Phone</dt><dd>${esc(r.phone || '—')}</dd>
+          <dt>Email</dt><dd>${esc(r.email || '—')}</dd>
+          ${r.preferred_date ? `<dt>Preferred date</dt><dd>${esc(r.preferred_date)}</dd>` : ''}
+          ${Array.isArray(d.options) && d.options.length ? `<dt>Options</dt><dd>${d.options.map(esc).join('<br>')}</dd>` : ''}
+          ${d.message ? `<dt>Message</dt><dd>${esc(d.message)}</dd>` : ''}
+          ${extras.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(typeof v === 'object' ? JSON.stringify(v) : v)}</dd>`).join('')}
+        </dl>
+      </div>
+      <div class="card">
+        <h2>Status</h2>
+        <div class="chips" style="margin:0">${STATUSES.map((s) => `<button class="chip ${s === r.status ? 'on' : ''}" data-s="${s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div>
+        <label class="f">Private notes (customers never see these)</label>
+        <textarea class="in" id="notes" rows="6">${esc(r.notes || '')}</textarea>
+        <div class="row" style="margin-top:10px"><button class="btn" id="saveN">Save notes</button>
+        ${isAdmin ? `<button class="btn ghost" id="del" style="margin-left:auto">Delete</button>` : ''}</div>
+      </div>
+    </div>`;
+  app.querySelectorAll('[data-s]').forEach((b) => (b.onclick = async () => {
+    const { error } = await sb.from('inquiries').update({ status: b.dataset.s }).eq('id', id);
+    if (error) return toast(error.message);
+    toast('Marked ' + b.dataset.s); await loadSites(); renderInquiry(id);
+  }));
+  $('#saveN').onclick = async () => { const { error } = await sb.from('inquiries').update({ notes: $('#notes').value }).eq('id', id); toast(error ? error.message : 'Notes saved'); };
+  const del = $('#del'); if (del) del.onclick = async () => {
+    if (!confirm('Delete this inquiry for good?')) return;
+    const { error } = await sb.from('inquiries').delete().eq('id', id);
+    if (error) return toast(error.message);
+    toast('Deleted'); await loadSites(); location.hash = '#/inbox/' + (site?.slug || 'all');
+  };
+  if (r.status === 'new') { /* opening it doesn't change status: you decide */ }
+}
+
+/* ---------- PRICING ---------- */
+const LABELS = { tint: 'Window tint', carbon: 'Carbon film (full vehicle)', ceramic: 'Ceramic film (full vehicle)', coupe: 'Coupe', sedan: 'Sedan', suv: 'SUV', truck: 'Truck',
+  frontsCarbon: 'Front two, carbon', frontsCeramic: 'Front two, ceramic', strip: 'Windshield strip', windshield: 'Full windshield', removal: 'Old tint removal',
+  ambient: 'Ambient lighting', basic: 'Dash + doors', full: 'Full multi-zone', premium: 'Premium, app-controlled',
+  starliner: 'Starliner', s300: '300 stars', s500: '500 stars', s800: '800+ stars', shooting: 'Shooting stars add-on' };
+const label = (k) => LABELS[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+
+function priceFields(obj, path = []) {
+  const nums = Object.entries(obj).filter(([, v]) => typeof v === 'number');
+  const groups = Object.entries(obj).filter(([, v]) => v && typeof v === 'object');
+  let h = nums.length ? `<div class="pgrid">${nums.map(([k, v]) => `<div><label class="f">${esc(label(k))}</label><div class="money"><span>$</span><input class="in" type="number" min="0" step="1" data-p="${esc([...path, k].join('.'))}" value="${v}"></div></div>`).join('')}</div>` : '';
+  h += groups.map(([k, v]) => `<fieldset><legend>${esc(label(k))}</legend>${priceFields(v, [...path, k])}</fieldset>`).join('');
+  return h;
+}
+
+function renderPricing(slug) {
+  setNav('pricing');
+  const priced = sites;
+  const site = siteBy('slug', slug) || priced.find((s) => Object.keys(s.pricing || {}).length) || priced[0];
+  if (!site) { app.innerHTML = `<p class="empty">No sites yet.</p>`; return; }
+  const p = site.pricing || {};
+  app.innerHTML = `<h1>Pricing</h1><p class="sub">These are the prices your website's instant quote uses. Save and they're live within a minute.</p>
+    <div class="chips">${sites.map((s) => `<a class="chip ${s.id === site.id ? 'on' : ''}" href="#/pricing/${esc(s.slug)}" style="text-decoration:none">${esc(s.name)}</a>`).join('')}</div>
+    ${Object.keys(p).length ? `<form id="pf">${priceFields(p)}<div class="row" style="position:sticky;bottom:16px"><button class="btn" type="submit">Save prices</button></div></form>`
+      : `<p class="empty">${esc(site.name)} doesn't have instant-quote prices yet. We'll add them when we connect this site.</p>`}`;
+  const f = $('#pf'); if (!f) return;
+  f.onsubmit = async (e) => {
+    e.preventDefault();
+    const next = JSON.parse(JSON.stringify(p));
+    f.querySelectorAll('[data-p]').forEach((inp) => {
+      const keys = inp.dataset.p.split('.'); let o = next;
+      keys.slice(0, -1).forEach((k) => (o = o[k]));
+      o[keys.at(-1)] = Math.max(0, Math.round(+inp.value || 0));
+    });
+    const { error } = await sb.from('sites').update({ pricing: next }).eq('id', site.id);
+    if (error) return toast(error.message);
+    site.pricing = next; toast('Prices saved');
+  };
+}
+
+/* ---------- SITES (owner only) ---------- */
+function renderSites() {
+  setNav('sites');
+  const origin = location.origin;
+  app.innerHTML = `<h1>Sites</h1><p class="sub">Every website connected to the hub, and who gets alerted. Your own email and phone always get alerts.</p>
+    <div class="list" style="margin-top:22px">${sites.map((s) => `
+      <form class="card" data-id="${s.id}">
+        <div class="row"><h2 style="margin:0">${esc(s.name)}</h2><span class="sub" style="margin:0">· ${esc(s.slug)}</span></div>
+        <div class="pgrid" style="margin-top:6px">
+          <div><label class="f">Extra alert emails (comma-separated)</label><input class="in" name="alert_email" value="${esc(s.alert_email || '')}"></div>
+          <div><label class="f">Extra alert phones (+1…)</label><input class="in" name="alert_phone" value="${esc(s.alert_phone || '')}"></div>
+        </div>
+        <details style="margin-top:12px"><summary class="sub" style="cursor:pointer">How this website connects</summary>
+          <pre class="code">Send inquiries:  POST ${esc(origin)}/api/inquiry   with { "site": "${esc(s.slug)}", name, phone, email, vehicle, service, ... }
+Read prices:     GET  ${esc(origin)}/api/site?slug=${esc(s.slug)}</pre></details>
+        <div class="row" style="margin-top:12px"><button class="btn ghost" type="submit">Save</button></div>
+      </form>`).join('')}</div>
+    <form class="card" id="addSite" style="margin-top:22px"><h2>Add a site</h2>
+      <div class="pgrid"><div><label class="f">Name</label><input class="in" name="name" required placeholder="Client's business"></div>
+      <div><label class="f">Short name (letters, numbers, dashes)</label><input class="in" name="slug" required pattern="[a-z0-9-]+" placeholder="client-name"></div></div>
+      <div class="row" style="margin-top:14px"><button class="btn" type="submit">Add site</button></div></form>`;
+  app.querySelectorAll('form[data-id]').forEach((f) => (f.onsubmit = async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(f));
+    const { error } = await sb.from('sites').update({ alert_email: v.alert_email || null, alert_phone: v.alert_phone || null }).eq('id', f.dataset.id);
+    toast(error ? error.message : 'Saved'); await loadSites();
+  }));
+  $('#addSite').onsubmit = async (e) => {
+    e.preventDefault();
+    const v = Object.fromEntries(new FormData(e.target));
+    const { error } = await sb.from('sites').insert({ name: v.name.trim(), slug: v.slug.trim().toLowerCase() });
+    if (error) return toast(error.message);
+    toast('Site added'); await loadSites(); renderSites();
+  };
+}
+
+boot();
+</script>
+</body>
+</html>
